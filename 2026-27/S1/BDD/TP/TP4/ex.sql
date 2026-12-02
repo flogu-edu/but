@@ -1,0 +1,29 @@
+DROP DATABASE IF EXISTS mmorpg;
+
+CREATE DATABASE mmorpg;
+USE mmorpg;
+SHOW DATABASES;
+
+CREATE TABLE factions (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255)
+);
+
+CREATE TABLE joueurs (
+	login VARCHAR(255) PRIMARY KEY,
+    mdp VARCHAR(255),
+    faction INT REFERENCES factions(id)
+);
+
+CREATE TABLE peuples (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    nom VARCHAR(255),
+	itemSpecialite INT REFERENCES items(id)
+);
+
+
+
+CREATE TABLE items (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    nom VARCHAR(255)
+);

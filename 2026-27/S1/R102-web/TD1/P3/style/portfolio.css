@@ -10,15 +10,21 @@
 .grid-paysages {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 300px 300px 300px;
   gap: 15px;
 }
 
 .grid-portraits {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 300px 300px;
   gap: 15px;
+}
+
+@media screen and (max-width: 1200px) {
+  .grid-paysages,
+  .grid-portraits {
+    grid-template-columns: 1fr;
+  }
+
 }
 
 .grid-paysages img,
@@ -26,7 +32,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  aspect-ratio: 9/15;
 }
+
 
 .lien-conteneur-photo {
   position: relative;

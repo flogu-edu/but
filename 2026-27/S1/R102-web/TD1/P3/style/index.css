@@ -17,12 +17,28 @@
   margin-bottom: 15px;
 }
 
+@media screen and (max-width: 1200px) {
+  .accueil-photos div {
+    flex-direction: column;
+  }
+}
+
 .accueil-introduction {
   display: flex;
   flex-direction: row;
   width: 60%;
   align-items: flex-start;
   margin: auto;
+}
+
+@media screen and (max-width: 1200px) {
+  .accueil-introduction {
+    flex-direction: column;
+  }
+
+  .accueil-introduction > img {
+    margin-top: 20px;
+  }
 }
 
 .accueil-introduction h1 {
@@ -43,19 +59,46 @@ form {
   color: white;
 }
 
-form > div {
+form > fieldset {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: space-evenly;
   gap: 10px;
 }
 
-form > div > div {
+@media screen and (max-width: 1000px) {
+  form > fieldset {
+    flex-direction: column;
+  }
+}
+
+form > .message {
   display: flex;
   flex-direction: column;
-  width: 50%;
+}
+
+textarea {
+  resize: none;
+  width: 100% - 10px;
+  
 }
 
 form input {
   padding: 5px;
+}
+
+form > button {
+  border: none;
+  border-radius: 50px;
+  padding: 10px;
+  margin-top: 10px;
+  width: 30%;
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(#8e86b5, #acaeed);
+  color: white;
+}
+
+form > button:hover {
+  background: linear-gradient(#696484, #8788ba);
 }
