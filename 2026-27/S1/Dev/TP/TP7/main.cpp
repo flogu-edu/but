@@ -162,6 +162,43 @@ int countPile(pile & p1) {
     return count;
 }
 
-int main() {
+void permutationFile(file & f) {
+    enfiler(f, defiler(f));
+}
 
+void permutationPile(pile & p) {
+    int temp = depiler(p);
+
+    pile tempPile;
+    for(int i = 0; i < p.size; i++) {
+        empiler(tempPile, depiler(p));
+    }
+
+    empiler(p, temp);
+
+    for(int i = 0; i < tempPile.size; i++) {
+        empiler(p, depiler(tempPile));
+    }
+
+    return;
+}
+
+int fibonnacci(pile & p, int n) {
+    if(p.size < 2) {
+        empiler(p, 0);
+        empiler(p, 1);
+    }
+
+    if(p.size >= n) {
+        return regardPile(p);
+    }
+
+    int temp = depiler(p);
+    int value = temp + regardPile(p);
+    empiler(p, temp);
+    empiler(p, value);
+    return fibonnacci(p, n);
+}
+
+int main() {
 }
