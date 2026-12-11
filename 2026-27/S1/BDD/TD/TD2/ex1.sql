@@ -24,5 +24,25 @@ CREATE TABLE emprunteur (
 );
 
 CREATE TABLE emprunter (
-	
+	numeroEmprunteur INT,
+    numeroExemplaire INT,
+    PRIMARY KEY (numeroEmprunteur, numeroExemplaire),
+    FOREIGN KEY (numeroEmprunteur) REFERENCES emprunteur(numeroEmprunteur),
+    FOREIGN KEY (numeroExemplaire) REFERENCES exemplaire(numero)
 );
+
+ALTER TABLE ouvrage ADD CONSTRAINT chk_annee CHECK (anneeEdition BETWEEN 1600 AND 2024);
+ALTER TABLE ouvrage ADD CONSTRAINT chk_isbn CHECK (ISBN LIKE '100%');
+ALTER TABLE ouvrage ADD CONSTRAINT chk_categorie CHECK (categorie IN (
+	'psychologie',
+    'littérature moderne',
+    'histoire',
+    'théatre',
+    'fable',
+    'philosophie',
+    'science',
+    'science-fiction',
+    'manga'
+));
+
+INSERT INTO ouvrage values (100123456, "test", "psychologie", "test1", "test", 1900);
