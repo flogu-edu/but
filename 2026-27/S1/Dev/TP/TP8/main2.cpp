@@ -1,0 +1,103 @@
+#include <cstdio>
+#include <iostream>
+#include <cstddef>
+#include <cstdlib>
+#include <ctime>
+
+void randomFill(int table[], int size, int maxValue = 50) {
+    for(int i = 0; i < size; i++) {
+        table[i] = rand() % maxValue;
+    }
+    return;
+}
+
+void displayTable(int table[], int size) {
+    for(int i = 0; i < size; i++) {
+        std::cout << table[i] << " , ";
+    }
+    std::cout<<std::endl;
+    return;
+}
+
+void bulle(int table[], int size) {
+    bool isSorted = false;
+
+    while (!isSorted) {
+
+        isSorted = true;
+        for(int i = 0; i < size - 1; i++) {
+
+            if(table[i] > table[i + 1]) {
+                int temp = table[i];
+                table[i] = table[i + 1];
+                table[i + 1] = temp;
+
+                isSorted = false;
+            }
+        }
+    }
+
+    return;
+}
+
+void insertion(int table[], int size) {
+    for(int i = 1; i < size; i++) {
+        int x = table[i];
+
+        int j = i;
+        while(j > 0 && table[j - 1] > x) {
+            table[j] = table[j - 1];
+            j = j - 1;
+        }
+        table[j] = x;
+    }
+
+    return;
+}
+
+void selection(int table[], int size) {
+    for(int i = 0; i < size; i++) {
+        int minIndex = i;
+        for(int j = i; j < size; j++) {
+            if(table[j] < table[minIndex]) {
+                minIndex = j;
+            }
+        }
+
+        int temp = table[i];
+        table[i] = table[minIndex];
+        table[minIndex] = temp;
+    }
+
+    return;
+}
+
+int main() {
+    srand(time(NULL));
+
+    void (*algos[])(int*, int) = {
+        bulle,
+        insertion,
+        selection
+    };
+
+    int algoNb = sizeof(algos) / sizeof(algos[0]);
+
+    int table[30];
+    int size = sizeof(table) / sizeof(table[0]);
+    
+    for(int i = 0; i < algoNb; i++) {
+        randomFill(table, size);
+        displayTable(table, size);
+
+        clock_t t = clock();
+
+        algos[i](table, size);
+
+        t = clock() - t;
+        float totalTime = float(t) / CLOCKS_PER_SEC;
+        
+        displayTable(table, size);
+        std::cout << "Algo " << i+1 << " : "<< totalTime << "s" << std::endl;
+    }
+}
