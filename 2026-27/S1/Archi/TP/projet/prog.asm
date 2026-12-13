@@ -89,52 +89,59 @@
 }
 
 
-; =====================================
-; FIBONACCI - CPU CUSTOM
-; 14 termes : 0 a 233
-; =====================================
+; ; =====================================
+; ; FIBONACCI - CPU CUSTOM
+; ; 14 termes : 0 a 233
+; ; =====================================
 
-; Initialisation
-imm r0, 0
-imm r1, 1
-imm r2, 0
-imm r3, 12
-imm r4, 1
-imm r5, 0
+; ; Initialisation
+; imm r0, 0
+; imm r1, 1
+; imm r2, 0
+; imm r3, 12
+; imm r4, 1
+; imm r5, 0
 
-; Affichage des deux premiers termes
+; ; Affichage des deux premiers termes
+; mov out, r0
+; mov out, r1
+
+; ; =====================================
+; ; BOUCLE
+; ; =====================================
+
+; ; Calcul du prochain terme
+; add r2, r0, r1
+
+; ; Affichage
+; mov out, r2
+
+; ; Decalage des termes
+; mov r0, r1
+; mov r1, r2
+
+; ; Decrementation du compteur
+; sub r2, r3, r4
+; mov r3, r2
+
+; ; Comparaison compteur == 0
+; eq r2, r3, r5
+
+; ; Si compteur == 0, fin
+; jeq 18, r2, r4
+
+; ; Retour boucle
+; jmp 8
+
+; ; =====================================
+; ; FIN
+; ; =====================================
+
+; jmp 18
+
+imm r0, 10
+imm r1, 15
+add r0, r0, r1
 mov out, r0
-mov out, r1
 
-; =====================================
-; BOUCLE
-; =====================================
-
-; Calcul du prochain terme
-add r2, r0, r1
-
-; Affichage
-mov out, r2
-
-; Decalage des termes
-mov r0, r1
-mov r1, r2
-
-; Decrementation du compteur
-sub r2, r3, r4
-mov r3, r2
-
-; Comparaison compteur == 0
-eq r2, r3, r5
-
-; Si compteur == 0, fin
-jeq 18, r2, r4
-
-; Retour boucle
-jmp 8
-
-; =====================================
-; FIN
-; =====================================
-
-jmp 18
+jmp 0
