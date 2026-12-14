@@ -18,6 +18,3 @@ echo "Les commandes sont exécutées dans le chemin : $PATH"
 
 # Variable concernant le shell
 echo "Votre type de shell est : $SHELL"
-
-# Une variable créée avec export dans un terminal est transmise à ses processus enfants, mais elle n'est pas automatiquement conservée dans un nouveau terminal.
-# Une variable créée avec export dans ~/.bashrc est accessible de manière permanente dans tous les terminaux
