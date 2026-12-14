@@ -72,23 +72,70 @@ void selection(int table[], int size) {
     return;
 }
 
+int partitionner(int table[], int size, int premier, int dernier, int pivot) {
+
+    int temp = table[pivot];
+    table[pivot] = table[dernier];
+    table[dernier] = temp;
+
+    int j = premier;
+
+    for(int i = premier; i < dernier; i++) {
+
+        if(table[i] <= table[dernier]) {
+
+            int temp2 = table[i];
+            table[i] = table[j];
+            table[j] = temp2;
+
+            j++;
+        }
+    }
+
+    int temp3 = table[dernier];
+    table[dernier] = table[j];
+    table[j] = temp3;
+
+    return j;
+}
+
+void triRapide(int table[], int size, int premier, int dernier) {
+
+    if(premier < dernier) {
+
+        int pivot = (premier + dernier) / 2;
+
+        pivot = partitionner(table, size, premier, dernier, pivot);
+
+        triRapide(table, size, premier, pivot - 1);
+        triRapide(table, size, pivot + 1, dernier);
+    }
+}
+
+void callTriRapide(int table[], int size) {
+    if(size > 1) {
+        triRapide(table, size, 0, size - 1);
+    }
+}
+
 int main() {
     srand(time(NULL));
 
     void (*algos[])(int*, int) = {
         bulle,
         insertion,
-        selection
+        selection,
+        callTriRapide
     };
 
     int algoNb = sizeof(algos) / sizeof(algos[0]);
 
-    int table[30];
+    int table[100000];
     int size = sizeof(table) / sizeof(table[0]);
     
     for(int i = 0; i < algoNb; i++) {
         randomFill(table, size);
-        displayTable(table, size);
+        // displayTable(table, size);
 
         clock_t t = clock();
 
@@ -97,7 +144,7 @@ int main() {
         t = clock() - t;
         float totalTime = float(t) / CLOCKS_PER_SEC;
         
-        displayTable(table, size);
+        // displayTable(table, size);
         std::cout << "Algo " << i+1 << " : "<< totalTime << "s" << std::endl;
     }
 }
