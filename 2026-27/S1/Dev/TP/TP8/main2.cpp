@@ -118,6 +118,52 @@ void callTriRapide(int table[], int size) {
     }
 }
 
+void fusion(int res[], const int tab1[],int t1,  const  int tab2[], int t2){
+    int i = 0, j = 0, k = 0;
+    while (i < t1 || j < t2){
+        if (i == t1){
+            res[k] = tab2[j];
+            j++;
+        }
+        else if (j == t2){
+            res[k] = tab1[i];
+            i++;
+        }
+        else if (tab1[i] <= tab2[j]){
+            res[k] = tab1[i];
+            i++;
+        }
+        else{
+            res[k] = tab2[j];
+            j++;
+        }
+        k++;
+    }
+}
+
+void triFusion(int tab[], int tailleTab){
+	int taille1 = tailleTab / 2;
+	int taille2 = tailleTab - taille1;
+	if (tailleTab <= 0){
+		std::cout<<"Tableau vide : rien trier !! " ;
+		return;
+	}
+	if (tailleTab  == 1)return;
+	int* tab1 = new int[taille1];
+	int* tab2 = new int[taille2];
+	for(int i = 0 ; i < taille1 ; i++ ){
+		tab1[i] = tab[i] ;
+	}
+	for(int i = 0 ; i < taille2 ; i++ ){
+		tab2[i] = tab[i + taille1] ;
+	}
+	triFusion(tab1,taille1);
+	triFusion(tab2,taille2);
+	fusion(tab ,tab1, taille1,tab2, taille2);
+	delete[] tab1;
+	delete[] tab2;
+}
+
 int main() {
     srand(time(NULL));
 
@@ -125,7 +171,8 @@ int main() {
         bulle,
         insertion,
         selection,
-        callTriRapide
+        callTriRapide,
+        triFusion
     };
 
     int algoNb = sizeof(algos) / sizeof(algos[0]);
