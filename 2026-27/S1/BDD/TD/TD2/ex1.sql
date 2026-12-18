@@ -70,7 +70,7 @@ SELECT * FROM exemplaire
     WHERE ouvrage = (SELECT ISBN FROM ouvrage WHERE titre = 'Les Misérables') 
     ORDER BY dateAchat;
 
-SELECT ouvrage.ISBN DISTINCT, ouvrage.titre, ouvrage.categorie, ouvrage.auteur, ouvrage.editeur, ouvrage.anneeEdition FROM ouvrage
+SELECT DISTINCT ouvrage.ISBN, ouvrage.titre, ouvrage.categorie, ouvrage.auteur, ouvrage.editeur, ouvrage.anneeEdition FROM ouvrage
     JOIN exemplaire ON ouvrage.ISBN = exemplaire.ouvrage
     JOIN emprunter ON emprunter.numeroExemplaire = exemplaire.numero
     JOIN emprunteur ON emprunteur.numeroEmprunteur = emprunter.numeroEmprunteur

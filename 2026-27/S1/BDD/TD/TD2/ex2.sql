@@ -84,7 +84,7 @@ INSERT INTO Consommation (num_consommation, libelle, prix_unitaire) VALUES
 INSERT INTO Commande
 (num_commande, date_commande, heure_commande, montant_ttc, num_table)
 VALUES
-(1, '2026-12-01', '12:00:00', 30.00, 1),
+(1, '2026-12-01', '1+2:00:00', 30.00, 1),
 (2, '2026-12-01', '12:30:00', 25.50, 2),
 (3, '2026-12-01', '13:00:00', 42.00, 3),
 (4, '2026-12-02', '19:00:00', 34.00, 4),
@@ -133,8 +133,6 @@ VALUES
     (12, 6, 1),
     (12, 7, 1);
 
-SELECT * FROM Serveur;
-SELECT * FROM Table_Restaurant;
-SELECT * FROM Consommation;
-SELECT * FROM Commande;
-SELECT * FROM Contenir;
+SELECT libelle FROM consommation 
+    WHERE num_consommation 
+    IN (SELECT num_consommation FROM contenir WHERE num_commande = 2048);
